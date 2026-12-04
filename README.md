@@ -2,14 +2,14 @@
 
 # 🌐 TP Services Réseaux Avancés
 
-**Comptes rendus de travaux pratiques : SSH · RDP · VNC · noVNC**
+**Comptes rendus de travaux pratiques : SSH · RDP · VNC · noVNC · DHCP**
 
 ![École](https://img.shields.io/badge/ESP-UCAD%20Dakar-0b5ea8?style=for-the-badge)
 ![Classe](https://img.shields.io/badge/Classe-L3%20GLSI--C-2ea44f?style=for-the-badge)
 ![Année](https://img.shields.io/badge/Ann%C3%A9e-2026--2027-orange?style=for-the-badge)
 ![Format](https://img.shields.io/badge/Format-Markdown-lightgrey?style=for-the-badge&logo=markdown)
 
-*Accès distant sécurisé, de l'installation du service jusqu'aux tunnels chiffrés.*
+*Accès distant sécurisé et attribution automatique d'adresses, de l'installation du service jusqu'aux tests.*
 
 </div>
 
@@ -19,24 +19,25 @@
 
 Ce dépôt rassemble les **comptes rendus de TP** du cours **Services Réseaux Avancés** (Département Génie Informatique, École Supérieure Polytechnique, UCAD).
 
-Chaque rapport suit la même démarche : installer et configurer un service d'accès distant, s'y connecter depuis un client, puis analyser les problèmes rencontrés et les moyens de sécuriser la connexion. Les rapports sont rédigés en Markdown, avec les captures d'écran de chaque manipulation.
+Les rapports portent sur deux familles de services : l'**accès distant** (SSH, RDP, VNC et noVNC) et l'**attribution automatique d'adresses IP** (DHCP couplé à une base de données). Chaque rapport suit la même démarche : installer et configurer un service, le tester depuis un client, puis analyser les problèmes rencontrés. Les rapports sont rédigés en Markdown, avec les captures d'écran de chaque manipulation.
 
 | | |
 |---|---|
 | 🎓 **Cours** | Services Réseaux Avancés |
 | 👨‍🏫 **Enseignant** | Dr. Keba GUEYE |
 | 🏫 **Établissement** | DGI-ESP / UCAD |
-| 👥 **Binôme** | Ken Bougoul Diop · Amadou Demba Sy |
+| 👥 **Auteurs** | Ken Bougoul Diop · Amadou Demba Sy |
 
 ---
 
 ## 📚 Les rapports
 
-| # | Rapport | Technologies | Consulter |
-|:-:|---|---|:-:|
-| 1 | 🔐 **Mise en place du protocole SSH** | OpenSSH, Kali Linux, macOS, MariaDB, Apache | [📄 Lire](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_SSH) |
-| 2 | 🖥️ **Configuration et utilisation de RDP** | Windows 11, `mstsc`, Remmina, VirtualBox | [📄 Lire](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_RDP) |
-| 3 | 🧩 **Configuration et utilisation de VNC et noVNC** | TigerVNC, XFCE, RealVNC Viewer, websockify, noVNC | [📄 Lire](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_VNC_noVNC) |
+| # | Rapport | Technologies | Auteur(s) | Consulter |
+|:-:|---|---|---|:-:|
+| 1 | 🔐 **Mise en place du protocole SSH** | OpenSSH, Kali Linux, macOS, MariaDB, Apache | Ken Bougoul Diop, Amadou Demba Sy | [📄 Lire](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_SSH) |
+| 2 | 🖥️ **Configuration et utilisation de RDP** | Windows 11, `mstsc`, Remmina, VirtualBox | Ken Bougoul Diop, Amadou Demba Sy | [📄 Lire](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_RDP) |
+| 3 | 🧩 **Configuration et utilisation de VNC et noVNC** | TigerVNC, XFCE, RealVNC Viewer, websockify, noVNC | Ken Bougoul Diop, Amadou Demba Sy | [📄 Lire](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_VNC_noVNC) |
+| 4 | 📡 **Serveur DHCP et base de données MariaDB** | isc-dhcp-server, Linux Mint, Alpine Linux, MariaDB, VirtualBox | Amadou Demba Sy | [📄 Lire](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_DHCP_MariaDB) |
 
 ---
 
@@ -95,14 +96,36 @@ Chaque rapport suit la même démarche : installer et configurer un service d'ac
 
 ---
 
+## 📡 4. DHCP et base de données MariaDB
+
+> Distribuer automatiquement des adresses IP sur un réseau interne VirtualBox, et garder la trace de chaque attribution dans une base de données.
+
+**Environnement :** trois machines virtuelles reliées par le réseau interne `tp_reseau` : un serveur Linux Mint (192.168.10.1/24) et deux clients Alpine Linux.
+
+**Ce qui est couvert :**
+
+- ✅ Création des trois machines virtuelles sur un réseau interne VirtualBox
+- ✅ Adresse statique du serveur avec `nmcli` et installation de **isc-dhcp-server**
+- ✅ Distribution des adresses 192.168.10.50 à 192.168.10.100, avec passerelle, DNS et bail de 600 secondes
+- ✅ Obtention automatique de l'adresse par les clients avec `udhcpc` (192.168.10.50 et 192.168.10.51)
+- ✅ Base **MariaDB** `dhcp` avec la table `leases` (adresse MAC, adresse IP, durée et début du bail)
+- ✅ Script appelé par le bloc `on commit` de `dhcpd.conf` pour enregistrer chaque attribution
+
+**💡 À retenir :** le bloc `on commit` du serveur DHCP permet d'exécuter un script à chaque attribution de bail, ce qui relie le DHCP à la base de données.
+
+➡️ [**Ouvrir le rapport DHCP / MariaDB**](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_DHCP_MariaDB)
+
+---
+
 ## 🔌 Les protocoles en bref
 
-| Protocole | Port par défaut | Interface | Chiffrement natif |
+| Protocole | Port par défaut | Rôle / interface | Chiffrement natif |
 |---|:-:|---|:-:|
-| **SSH** | 22 | Terminal | ✅ Oui |
+| **SSH** | 22 | Terminal distant | ✅ Oui |
 | **RDP** | 3389 | Bureau Windows | ✅ TLS (certificat auto-signé par défaut) |
 | **VNC** | 5900 + n° d'affichage | Bureau graphique | ❌ Non (tunnel SSH recommandé) |
 | **noVNC** | 6080 (proxy websockify) | Navigateur web | ❌ Non (HTTPS ou tunnel SSH recommandé) |
+| **DHCP** | UDP 67 (serveur) / 68 (client) | Attribution automatique d'adresses IP | ❌ Non |
 
 ---
 
@@ -110,9 +133,10 @@ Chaque rapport suit la même démarche : installer et configurer un service d'ac
 
 ```text
 tpsra/
-├── Rapport_TP_SSH/          # TP SSH : rapport + captures
-├── Rapport_TP_RDP/          # TP RDP : rapport + captures
-├── Rapport_TP_VNC_noVNC/    # TP VNC et noVNC : rapport + captures
+├── Rapport_TP_SSH/            # TP SSH : rapport + captures
+├── Rapport_TP_RDP/            # TP RDP : rapport + captures
+├── Rapport_TP_VNC_noVNC/      # TP VNC et noVNC : rapport + captures
+├── Rapport_TP_DHCP_MariaDB/   # TP DHCP et MariaDB : rapport + captures
 └── README.md
 ```
 
@@ -121,6 +145,8 @@ tpsra/
 ## 🛠️ Outils utilisés
 
 ![Kali Linux](https://img.shields.io/badge/Kali%20Linux-557C94?style=flat-square&logo=kalilinux&logoColor=white)
+![Linux Mint](https://img.shields.io/badge/Linux%20Mint-87CF3E?style=flat-square&logo=linuxmint&logoColor=white)
+![Alpine Linux](https://img.shields.io/badge/Alpine%20Linux-0D597F?style=flat-square&logo=alpinelinux&logoColor=white)
 ![Windows 11](https://img.shields.io/badge/Windows%2011-0078D4?style=flat-square&logo=windows11&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white)
 ![VirtualBox](https://img.shields.io/badge/VirtualBox-183A61?style=flat-square&logo=virtualbox&logoColor=white)
