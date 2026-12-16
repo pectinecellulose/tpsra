@@ -1,0 +1,13 @@
+$TTL 86400
+@   IN  SOA amzosy.glsi.lan. admin.glsi.lan. (
+            2026121601 ; serial
+            3600
+            900
+            604800
+            86400 )
+
+@   IN  NS  amzosy.glsi.lan.
+
+10  IN  PTR amzosy.glsi.lan.
+1   IN  PTR pc-win.glsi.lan.
+50  IN  PTR cli-linux.glsi.lan.
