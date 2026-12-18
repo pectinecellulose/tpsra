@@ -4,7 +4,7 @@
 
 ## Rapport TP Réseau : Configuration d'un serveur DHCP et d'une base de données MariaDB sous VirtualBox
 
-**Fait par :** Amadou Demba SY
+**Fait par :** Amadou Demba SY et Ken Bougoul Diop
 
 **Classe :** L3GLSI C
 
