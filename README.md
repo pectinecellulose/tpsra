@@ -2,14 +2,14 @@
 
 # 🌐 TP Services Réseaux Avancés
 
-**Comptes rendus de travaux pratiques : SSH · RDP · VNC · noVNC · DHCP**
+**Comptes rendus de travaux pratiques : SSH · RDP · VNC/noVNC · DHCP · TP de synthèse (DNS, SSH, RDP, noVNC, SMB)**
 
 ![École](https://img.shields.io/badge/ESP-UCAD%20Dakar-0b5ea8?style=for-the-badge)
 ![Classe](https://img.shields.io/badge/Classe-L3%20GLSI--C-2ea44f?style=for-the-badge)
 ![Année](https://img.shields.io/badge/Ann%C3%A9e-2026--2027-orange?style=for-the-badge)
-![Format](https://img.shields.io/badge/Format-Markdown-lightgrey?style=for-the-badge&logo=markdown)
+![Rapports](https://img.shields.io/badge/Rapports-5-blueviolet?style=for-the-badge)
 
-*Accès distant sécurisé et attribution automatique d'adresses, de l'installation du service jusqu'aux tests.*
+*De l'installation d'un service isolé jusqu'à l'intégration de plusieurs services autour d'un même domaine.*
 
 </div>
 
@@ -19,7 +19,7 @@
 
 Ce dépôt rassemble les **comptes rendus de TP** du cours **Services Réseaux Avancés** (Département Génie Informatique, École Supérieure Polytechnique, UCAD).
 
-Les rapports portent sur deux familles de services : l'**accès distant** (SSH, RDP, VNC et noVNC) et l'**attribution automatique d'adresses IP** (DHCP couplé à une base de données). Chaque rapport suit la même démarche : installer et configurer un service, le tester depuis un client, puis analyser les problèmes rencontrés. Les rapports sont rédigés en Markdown, avec les captures d'écran de chaque manipulation.
+Les quatre premiers rapports traitent chacun un service : l'**accès distant** (SSH, RDP, VNC et noVNC) et l'**attribution automatique d'adresses IP** (DHCP couplé à une base de données). Le cinquième, le **TP de synthèse**, les fait fonctionner ensemble autour du domaine `glsi.lan` de la PME fictive SMARTTECH, avec un nouveau service : le partage de fichiers SMB. Chaque rapport est rédigé en Markdown, avec les captures d'écran des manipulations.
 
 | | |
 |---|---|
@@ -32,12 +32,13 @@ Les rapports portent sur deux familles de services : l'**accès distant** (SSH, 
 
 ## 📚 Les rapports
 
-| # | Rapport | Technologies | Auteur(s) | Consulter |
-|:-:|---|---|---|:-:|
-| 1 | 🔐 **Mise en place du protocole SSH** | OpenSSH, Kali Linux, macOS, MariaDB, Apache | Ken Bougoul Diop, Amadou Demba Sy | [📄 Lire](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_SSH) |
-| 2 | 🖥️ **Configuration et utilisation de RDP** | Windows 11, `mstsc`, Remmina, VirtualBox | Ken Bougoul Diop, Amadou Demba Sy | [📄 Lire](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_RDP) |
-| 3 | 🧩 **Configuration et utilisation de VNC et noVNC** | TigerVNC, XFCE, RealVNC Viewer, websockify, noVNC | Ken Bougoul Diop, Amadou Demba Sy | [📄 Lire](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_VNC_noVNC) |
-| 4 | 📡 **Serveur DHCP et base de données MariaDB** | isc-dhcp-server, Linux Mint, Alpine Linux, MariaDB, VirtualBox | Amadou Demba Sy | [📄 Lire](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_DHCP_MariaDB) |
+|  #  | Rapport                                             | Technologies                                                   | Auteur(s)                         |                                                                        Consulter                                                                        |
+| :-: | --------------------------------------------------- | -------------------------------------------------------------- | --------------------------------- | :-----------------------------------------------------------------------------------------------------------------------------------------------------: |
+|  1  | 🔐 **Mise en place du protocole SSH**               | OpenSSH, Kali Linux, macOS, MariaDB, Apache                    | Ken Bougoul Diop, Amadou Demba Sy |                                                       [📄 Lire](Rapport_TP_SSH/Rapport_TP_SSH.md)                                                       |
+|  2  | 🖥️ **Configuration et utilisation de RDP**         | Windows 11, `mstsc`, Remmina, VirtualBox                       | Ken Bougoul Diop, Amadou Demba Sy |                                                       [📄 Lire](Rapport_TP_RDP/Rapport_TP_RDP.md)                                                       |
+|  3  | 🧩 **Configuration et utilisation de VNC et noVNC** | TigerVNC, XFCE, RealVNC Viewer, websockify, noVNC              | Ken Bougoul Diop, Amadou Demba Sy |                                                 [📄 Lire](Rapport_TP_VNC_noVNC/Rapport_TP_VNC_noVNC.md)                                                 |
+|  4  | 📡 **Serveur DHCP et base de données MariaDB**      | isc-dhcp-server, Linux Mint, Alpine Linux, MariaDB, VirtualBox | Amadou Demba Sy,Ken Bougoul Diop  |                                                  [📄 Lire](Rapport_TP_DHCP/Rapport_TP_DHCP_MariaDB.md)                                                  |
+|  5  | 🏢 **TP de synthèse : SMARTTECH (glsi.lan)**        | Kea, BIND9, OpenSSH, xrdp, noVNC, SMB/CIFS, Windows 11         | Ken Bougoul Diop, Amadou Demba Sy | [📄 Lire](Rapport_TP_Synthese/Rapport%20TP%20Synthese%20Services%20Reseaux.md) · [📕 PDF](Rapport_TP_Synthese/Rapport_TP_Synthese_Services_Reseaux.pdf) |
 
 ---
 
@@ -56,7 +57,7 @@ Les rapports portent sur deux familles de services : l'**accès distant** (SSH, 
 
 **💡 À retenir :** la clé publique va sur la machine à laquelle on se connecte, la clé privée reste sur la machine d'où l'on se connecte.
 
-➡️ [**Ouvrir le rapport SSH**](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_SSH)
+➡️ [**Ouvrir le rapport SSH**](Rapport_TP_SSH/Rapport_TP_SSH.md)
 
 ---
 
@@ -73,7 +74,7 @@ Les rapports portent sur deux familles de services : l'**accès distant** (SSH, 
 
 **💡 À retenir :** RDP est pratique mais doit être sécurisé : mots de passe robustes, accès limité aux utilisateurs autorisés, et VPN plutôt que port 3389 exposé sur Internet.
 
-➡️ [**Ouvrir le rapport RDP**](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_RDP)
+➡️ [**Ouvrir le rapport RDP**](Rapport_TP_RDP/Rapport_TP_RDP.md)
 
 ---
 
@@ -92,7 +93,7 @@ Les rapports portent sur deux familles de services : l'**accès distant** (SSH, 
 
 **💡 À retenir :** websockify fait le pont entre WebSocket (navigateur) et TCP brut (protocole RFB de VNC).
 
-➡️ [**Ouvrir le rapport VNC / noVNC**](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_VNC_noVNC)
+➡️ [**Ouvrir le rapport VNC / noVNC**](Rapport_TP_VNC_noVNC/Rapport_TP_VNC_noVNC.md)
 
 ---
 
@@ -113,7 +114,45 @@ Les rapports portent sur deux familles de services : l'**accès distant** (SSH, 
 
 **💡 À retenir :** le bloc `on commit` du serveur DHCP permet d'exécuter un script à chaque attribution de bail, ce qui relie le DHCP à la base de données.
 
-➡️ [**Ouvrir le rapport DHCP / MariaDB**](https://github.com/pectinecellulose/tpsra/tree/main/Rapport_TP_DHCP_MariaDB)
+➡️ [**Ouvrir le rapport DHCP / MariaDB**](Rapport_TP_DHCP/Rapport_TP_DHCP_MariaDB.md)
+
+---
+
+## 🏢 5. TP de synthèse : SMARTTECH (glsi.lan)
+
+> Faire fonctionner ensemble DHCP (Kea), DNS, SSH, RDP et noVNC autour d'un partage de fichiers SMB, pour la PME SMARTTECH.
+
+**Architecture (réseau hôte uniquement `192.168.56.0/24`) :**
+
+| Machine | Rôle | Adresse IP |
+|---|---|---|
+| **PC-WIN** | Portable Windows 11 (client, partage `Direction`) | 192.168.56.1 |
+| **srv** (nom d'hôte `amzosy`) | Serveur : Kea, BIND9, SSH, xrdp, noVNC | 192.168.56.10 (+ une carte en pont pour Internet) |
+| **cli-linux** | Client Linux, adresse réservée par DHCP | 192.168.56.50 |
+
+**Ce qui est couvert dans ce rapport :**
+
+- ✅ Dépôt Git et cartes réseau du serveur (hôte uniquement + pont)
+- ✅ **Kea** : réservation de 192.168.56.50 pour `cli-linux`, distribution du DNS 192.168.56.10 et du domaine `glsi.lan`, écoute limitée à la carte hôte uniquement
+- ✅ **DNS (BIND9)** : zones directe et inverse, enregistrements `amzosy`, `pc-win`, `cli-linux`, alias `fichiers` et `bureau`
+- ✅ **Windows** : résolution des noms `glsi.lan` grâce à une règle ciblée `Add-DnsClientNrptRule`
+- ✅ **SSH par clé uniquement**, depuis Linux et depuis Windows
+- ✅ **RDP** (xrdp) et **noVNC** accessibles par le nom `bureau.glsi.lan`
+- ✅ **Partage SMB `Direction`** sur Windows (groupe, utilisateur, droits NTFS et de partage), monté de façon permanente par `cli-linux` en SMB 3.0 avec des identifiants protégés
+
+**Fichiers de configuration versionnés** (dossier [`Rapport_TP_Synthese/config`](Rapport_TP_Synthese/config)) :
+
+| Fichier | Rôle |
+|---|---|
+| [`kea-dhcp4.conf`](Rapport_TP_Synthese/config/kea-dhcp4.conf) | Serveur DHCP Kea : interface, réservation, options DNS et domaine |
+| [`named.conf.options`](Rapport_TP_Synthese/config/named.conf.options) | Options BIND9 : écoute, requêtes autorisées, redirecteurs |
+| [`named.conf.local`](Rapport_TP_Synthese/config/named.conf.local) | Déclaration des zones `glsi.lan` et `56.168.192.in-addr.arpa` |
+| [`db.glsi.lan`](Rapport_TP_Synthese/config/db.glsi.lan) | Zone directe |
+| [`db.192.168.56`](Rapport_TP_Synthese/config/db.192.168.56) | Zone inverse |
+
+**💡 À retenir :** chaque service a été validé par un test (bail Kea, `dig`, connexion SSH par clé, accès au partage monté), ce qui prouve que l'ensemble fonctionne et pas seulement chaque service isolé.
+
+➡️ [**Ouvrir le rapport de synthèse**](Rapport_TP_Synthese/Rapport%20TP%20Synthese%20Services%20Reseaux.md) · [**Version PDF**](Rapport_TP_Synthese/Rapport_TP_Synthese_Services_Reseaux.pdf)
 
 ---
 
@@ -122,10 +161,12 @@ Les rapports portent sur deux familles de services : l'**accès distant** (SSH, 
 | Protocole | Port par défaut | Rôle / interface | Chiffrement natif |
 |---|:-:|---|:-:|
 | **SSH** | 22 | Terminal distant | ✅ Oui |
-| **RDP** | 3389 | Bureau Windows | ✅ TLS (certificat auto-signé par défaut) |
+| **RDP** | 3389 | Bureau distant | ✅ TLS (certificat auto-signé par défaut) |
 | **VNC** | 5900 + n° d'affichage | Bureau graphique | ❌ Non (tunnel SSH recommandé) |
 | **noVNC** | 6080 (proxy websockify) | Navigateur web | ❌ Non (HTTPS ou tunnel SSH recommandé) |
 | **DHCP** | UDP 67 (serveur) / 68 (client) | Attribution automatique d'adresses IP | ❌ Non |
+| **DNS** | 53 | Résolution de noms | ❌ Non |
+| **SMB** | 445 | Partage de fichiers | ✅ SMB 3 (chiffrement selon la configuration) |
 
 ---
 
@@ -133,10 +174,15 @@ Les rapports portent sur deux familles de services : l'**accès distant** (SSH, 
 
 ```text
 tpsra/
-├── Rapport_TP_SSH/            # TP SSH : rapport + captures
-├── Rapport_TP_RDP/            # TP RDP : rapport + captures
-├── Rapport_TP_VNC_noVNC/      # TP VNC et noVNC : rapport + captures
-├── Rapport_TP_DHCP_MariaDB/   # TP DHCP et MariaDB : rapport + captures
+├── Rapport_TP_SSH/                    # TP SSH : rapport + captures
+├── Rapport_TP_RDP/                    # TP RDP : rapport + captures
+├── Rapport_TP_VNC_noVNC/              # TP VNC et noVNC : rapport + captures
+├── Rapport_TP_DHCP/                   # TP DHCP et MariaDB : rapport + captures
+├── Rapport_TP_Synthese/               # TP de synthèse
+│   ├── config/                        #   configurations Kea et BIND9
+│   ├── images/                        #   captures
+│   ├── Rapport TP Synthese Services Reseaux.md
+│   └── Rapport_TP_Synthese_Services_Reseaux.pdf
 └── README.md
 ```
 
